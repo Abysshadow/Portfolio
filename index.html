@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cristian Cruz-Rodriguez | AI & Automation Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0c10;
+      --bg-card: #12151c;
+      --bg-card-hover: #181c26;
+      --border: #1e2330;
+      --border-accent: #2a3040;
+      --text: #e4e7ed;
+      --text-muted: #8891a4;
+      --text-dim: #5c6478;
+      --accent: #0ea5a0;
+      --accent-glow: rgba(14, 165, 160, 0.15);
+      --accent-bright: #14ccc6;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── Noise overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ── Ambient glow ── */
+    .glow-orb {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+    .glow-orb.top { top: -200px; right: -100px; }
+    .glow-orb.bottom { bottom: -200px; left: -100px; }
+
+    /* ── Layout ── */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Navigation ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(10, 12, 16, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--accent-bright); }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 160px 0 100px;
+      position: relative;
+    }
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: var(--accent-glow);
+      border: 1px solid rgba(14, 165, 160, 0.25);
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--accent-bright);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      animation: fadeUp 0.8s ease-out;
+    }
+    .hero-label::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--white);
+      margin-bottom: 24px;
+      letter-spacing: -0.03em;
+      animation: fadeUp 0.8s ease-out 0.1s both;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--accent), var(--accent-bright));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin-bottom: 40px;
+      animation: fadeUp 0.8s ease-out 0.2s both;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: fadeUp 0.8s ease-out 0.3s both;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+    }
+    .btn-primary:hover {
+      background: var(--accent-bright);
+      box-shadow: 0 0 30px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border-accent);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent-bright);
+      transform: translateY(-2px);
+    }
+
+    /* ── Section ── */
+    section { padding: 80px 0; }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+    .section-desc {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin-bottom: 48px;
+      font-size: 1.05rem;
+    }
+
+    /* ── Stats bar ── */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 80px;
+      animation: fadeUp 0.8s ease-out 0.4s both;
+    }
+    .stat {
+      background: var(--bg-card);
+      padding: 28px 24px;
+      text-align: center;
+      transition: background 0.3s;
+    }
+    .stat:hover { background: var(--bg-card-hover); }
+    .stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--accent-bright);
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── Project cards ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .project-card:hover {
+      border-color: var(--border-accent);
+      background: var(--bg-card-hover);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .project-card:hover::before { opacity: 1; }
+    .project-card.featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .project-badge {
+      display: inline-flex;
+      padding: 4px 12px;
+      background: var(--accent-glow);
+      border: 1px solid rgba(14, 165, 160, 0.2);
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--accent-bright);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+    .project-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .project-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .tech-tag {
+      padding: 4px 12px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.3s, gap 0.3s;
+    }
+    .project-link:hover { color: var(--accent-bright); gap: 10px; }
+    .project-link::after { content: '\2192'; }
+
+    /* ── Skills grid ── */
+    .skills-columns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .skill-group {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      transition: all 0.3s;
+    }
+    .skill-group:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+    }
+    .skill-group-icon {
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .skill-group-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .skill-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .skill-list li {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      padding-left: 16px;
+      position: relative;
+    }
+    .skill-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ── Certifications ── */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .cert-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .cert-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px var(--accent-glow);
+    }
+    .cert-issuer {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .cert-name {
+      font-weight: 600;
+      color: var(--white);
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    /* ── Experience ── */
+    .exp-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .exp-item {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 32px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      transition: all 0.3s;
+    }
+    .exp-item:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+    }
+    .exp-period {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+    .exp-company {
+      font-size: 0.95rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .exp-role {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .exp-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    /* ── Contact ── */
+    .contact-section {
+      text-align: center;
+      padding: 100px 0;
+    }
+    .contact-section .section-desc {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      text-align: center;
+    }
+    footer p {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.7s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .projects-grid { grid-template-columns: 1fr; }
+      .project-card.featured { grid-template-columns: 1fr; }
+      .skills-columns { grid-template-columns: 1fr; }
+      .certs-grid { grid-template-columns: 1fr; }
+      .exp-item { grid-template-columns: 1fr; gap: 12px; }
+      .hero { padding: 120px 0 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="glow-orb top"></div>
+<div class="glow-orb bottom"></div>
+
+<!-- Navigation -->
+<nav>
+  <div class="container">
+    <div class="nav-logo">Cristian<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-label">Available for Contract Work</div>
+    <h1>I build <em>AI systems</em><br>that automate businesses.</h1>
+    <p class="hero-subtitle">Full-stack developer and AI integration specialist. I design intelligent automation, build production-grade platforms, and turn operational bottlenecks into self-running workflows.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary">View Work</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<div class="container">
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-value">6+</div>
+      <div class="stat-label">Years in Tech</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">3</div>
+      <div class="stat-label">AI Certifications</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">EN/ES</div>
+      <div class="stat-label">Bilingual</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">SaaS</div>
+      <div class="stat-label">Enterprise Background</div>
+    </div>
+  </div>
+</div>
+
+<!-- Projects -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label reveal">Selected Work</div>
+    <h2 class="section-title reveal">Projects & Builds</h2>
+    <p class="section-desc reveal">Production applications, AI tooling, and automation systems.</p>
+
+    <div class="projects-grid">
+
+      <!-- Featured: CyberLearn -->
+      <div class="project-card featured reveal">
+        <div>
+          <div class="project-badge">Featured &mdash; Live Product</div>
+          <div class="project-title">CyberLearn</div>
+          <p class="project-desc">A full-stack cybersecurity education platform with 13+ courses, CompTIA cert prep, gamification (XP, levels, streaks), breach simulation scenarios, career paths, and downloadable study materials. Live Stripe payment processing. Full user authentication and progress tracking.</p>
+          <div class="project-tech">
+            <span class="tech-tag">Next.js</span>
+            <span class="tech-tag">PostgreSQL</span>
+            <span class="tech-tag">Prisma</span>
+            <span class="tech-tag">Stripe (Live)</span>
+            <span class="tech-tag">NextAuth</span>
+            <span class="tech-tag">Vercel</span>
+          </div>
+          <a href="https://cyberlearn.vercel.app" target="_blank" class="project-link">View Live Site</a>
+        </div>
+        <div style="background: linear-gradient(135deg, var(--accent-glow), rgba(14,165,160,0.05)); border-radius: 12px; height: 280px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border);">
+          <div style="text-align: center; padding: 24px;">
+            <div style="font-size: 3rem; margin-bottom: 12px;">&#x1F6E1;&#xFE0F;</div>
+            <div style="font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--white); font-weight: 700;">cyberlearn.vercel.app</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px;">Full-Stack &middot; Live Payments &middot; 13+ Courses</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RPG Paper Maker MCP -->
+      <div class="project-card reveal">
+        <div class="project-badge">AI Tooling</div>
+        <div class="project-title">RPG Paper Maker MCP Server</div>
+        <p class="project-desc">A 13-tool Model Context Protocol server in TypeScript that connects Claude AI to the RPG Paper Maker game engine. Enables AI-assisted game world construction &mdash; creating maps, placing objects, and building environments through natural language commands.</p>
+        <div class="project-tech">
+          <span class="tech-tag">TypeScript</span>
+          <span class="tech-tag">MCP Protocol</span>
+          <span class="tech-tag">Claude AI</span>
+          <span class="tech-tag">Game Dev</span>
+        </div>
+        <a href="https://github.com" target="_blank" class="project-link">View Project</a>
+      </div>
+
+      <!-- AI Automation -->
+      <div class="project-card reveal">
+        <div class="project-badge">Automation</div>
+        <div class="project-title">Job Hunt Copilot</div>
+        <p class="project-desc">An agentic AI system that automates job discovery, scoring, and application drafting. Built with a custom scoring algorithm, SQLite data pipeline, and Streamlit dashboard for human-in-the-loop review. Uses the Anthropic API for intelligent analysis.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">SQLite</span>
+          <span class="tech-tag">Anthropic API</span>
+          <span class="tech-tag">Streamlit</span>
+        </div>
+      </div>
+
+      <!-- VR Experience -->
+      <div class="project-card reveal">
+        <div class="project-badge">Immersive</div>
+        <div class="project-title">Oceana &mdash; VR Experience</div>
+        <p class="project-desc">An immersive underwater VR experience built in Unity. Designed interactive 3D environments with spatial audio, particle systems, and optimized rendering for smooth VR performance.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Unity</span>
+          <span class="tech-tag">C#</span>
+          <span class="tech-tag">VR</span>
+          <span class="tech-tag">3D Design</span>
+        </div>
+      </div>
+
+      <!-- Game Dev -->
+      <div class="project-card reveal">
+        <div class="project-badge">Game Development</div>
+        <div class="project-title">Fragmentary Past</div>
+        <p class="project-desc">An indie game prototype built in Unreal Engine 4 using the Blueprints visual scripting system. Designed gameplay mechanics, level architecture, and narrative systems.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Unreal Engine 4</span>
+          <span class="tech-tag">Blueprints</span>
+          <span class="tech-tag">Level Design</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label reveal">Capabilities</div>
+    <h2 class="section-title reveal">What I Build With</h2>
+    <p class="section-desc reveal">From AI integration to full-stack development to business automation.</p>
+
+    <div class="skills-columns">
+
+      <div class="skill-group reveal">
+        <span class="skill-group-icon">&#x2699;&#xFE0F;</span>
+        <div class="skill-group-title">AI & Automation</div>
+        <ul class="skill-list">
+          <li>Claude API / Anthropic SDK</li>
+          <li>MCP (Model Context Protocol)</li>
+          <li>Agentic AI Workflows</li>
+          <li>LLM Integration & Prompt Engineering</li>
+          <li>Business Process Automation</li>
+          <li>Webhook Pipelines & ETL</li>
+          <li>Zapier / n8n Replacement</li>
+        </ul>
+      </div>
+
+      <div class="skill-group reveal">
+        <span class="skill-group-icon">&#x1F4BB;</span>
+        <div class="skill-group-title">Full-Stack Development</div>
+        <ul class="skill-list">
+          <li>Python / Django</li>
+          <li>JavaScript / TypeScript</li>
+          <li>Next.js / React</li>
+          <li>PostgreSQL / SQLite</li>
+          <li>REST APIs & WebSockets</li>
+          <li>Stripe Payments</li>
+          <li>Vercel / AWS Deployment</li>
+        </ul>
+      </div>
+
+      <div class="skill-group reveal">
+        <span class="skill-group-icon">&#x1F3AE;</span>
+        <div class="skill-group-title">Interactive & Media</div>
+        <ul class="skill-list">
+          <li>Unity / C#</li>
+          <li>Unreal Engine 4 / Blueprints</li>
+          <li>VR Development</li>
+          <li>Game Systems Design</li>
+          <li>3D Environment Design</li>
+          <li>UX / UI Prototyping</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Certifications -->
+    <div style="margin-top: 48px;">
+      <div class="section-label reveal">Certifications</div>
+      <div class="certs-grid" style="margin-top: 20px;">
+        <div class="cert-card reveal">
+          <div class="cert-issuer">Anthropic</div>
+          <div class="cert-name">Claude Code in Action</div>
+        </div>
+        <div class="cert-card reveal">
+          <div class="cert-issuer">Anthropic</div>
+          <div class="cert-name">Claude 101</div>
+        </div>
+        <div class="cert-card reveal">
+          <div class="cert-issuer">Anthropic</div>
+          <div class="cert-name">AI Fluency Framework & Foundations</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label reveal">Background</div>
+    <h2 class="section-title reveal">Enterprise Experience</h2>
+    <p class="section-desc reveal">Built my foundation in enterprise SaaS before moving into AI and automation.</p>
+
+    <div class="exp-timeline">
+
+      <div class="exp-item reveal">
+        <div>
+          <div class="exp-period">Previous</div>
+          <div class="exp-company">Kaseya</div>
+        </div>
+        <div>
+          <div class="exp-role">Enterprise SaaS Support</div>
+          <p class="exp-desc">Worked across the Kaseya product suite supporting enterprise IT management, remote monitoring, and automation tooling for MSPs and IT departments. Deep exposure to SaaS operations, customer success, and technical troubleshooting at scale.</p>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div>
+          <div class="exp-period">Previous</div>
+          <div class="exp-company">Dell Technologies</div>
+        </div>
+        <div>
+          <div class="exp-role">Technical Support &amp; Solutions</div>
+          <p class="exp-desc">Provided technical support and solutions engineering for Dell&rsquo;s enterprise product lines. Gained experience in large-scale infrastructure, enterprise customer communication, and complex technical problem-solving.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="section-label reveal">Let&rsquo;s Talk</div>
+    <h2 class="section-title reveal">Ready to Build Something?</h2>
+    <p class="section-desc reveal">I help businesses automate operations, integrate AI, and ship products fast. If you have a vision, I can make it real.</p>
+    <div class="contact-links reveal">
+      <a href="https://www.linkedin.com/in/yourprofile" target="_blank" class="btn btn-primary">LinkedIn</a>
+      <a href="mailto:your@email.com" class="btn btn-outline">Email Me</a>
+      <a href="https://github.com/abysshadow" target="_blank" class="btn btn-outline">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>&copy; 2026 Cristian Cruz-Rodriguez. Built with purpose.</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
